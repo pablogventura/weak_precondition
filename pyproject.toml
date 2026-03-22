@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "weak-precondition"
+version = "0.1.0"
+description = "Weakest precondition calculus with SymPy"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "sympy>=1.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+weak-precondition = "weak_precondition.cli:main"
+wp-demo-swap = "weak_precondition.demos.swap:main"
+eq-demo-caballeros = "equational_calc.demos.caballeros:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["weak_precondition*", "equational_calc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
