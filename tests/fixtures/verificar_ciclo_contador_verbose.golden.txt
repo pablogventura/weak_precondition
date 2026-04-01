@@ -1,0 +1,23 @@
+=== Verificación de ciclo (teorema de invariante + cota) ===
+
+1. Mantenimiento del invariante (P ∧ B ⇒ wp(S, P))
+  φ simplificada: …
+  Verificación: simplify_logic(φ) → True
+  Resultado: OK (tautología)
+
+2. Cumplimiento de la postcondición (P ∧ ¬B ⇒ Q)
+  φ simplificada: …
+  Verificación: ¬φ insatisfacible (reduce_inequalities / igualdades)
+  Resultado: OK (tautología)
+
+3. Cota acotada inferiormente (P ∧ B ⇒ t ≥ 0)
+  φ simplificada: …
+  Verificación: simplify_logic(φ) → True
+  Resultado: OK (tautología)
+
+4. Decrecimiento estricto de la cota (P ∧ B ∧ (t = T₀) ⇒ wp(S, t < T₀))
+  φ simplificada: …
+  Verificación: ¬φ insatisfacible (reduce_inequalities / igualdades)
+  Resultado: OK (tautología)
+
+--- Resultado global: éxito ---

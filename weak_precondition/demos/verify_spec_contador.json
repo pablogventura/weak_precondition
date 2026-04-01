@@ -1,0 +1,14 @@
+{
+  "wp_verify": 1,
+  "kind": "plantilla_bucle_contador",
+  "counter": "i",
+  "bound": "n",
+  "symbols": [
+    { "name": "i", "integer": true, "nonnegative": true },
+    { "name": "n", "integer": true, "nonnegative": true }
+  ],
+  "inicial": [{ "var": "i", "expr": "0" }],
+  "cuerpo": [{ "var": "i", "expr": "i + 1" }],
+  "p": "And(Ge(i, 0), Le(i, n))",
+  "q": "Eq(i, n)"
+}

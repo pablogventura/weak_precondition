@@ -1,0 +1,37 @@
+---
+description: Contexto del repo, comandos y flujo IA con pocos tokens
+alwaysApply: true
+---
+
+# weak-precondition — contexto fijo (no repetir en cada chat)
+
+## Qué es este repo
+
+- **`weak_precondition/`**: precondición más débil `wp` con **SymPy**; comandos `Stmt` (`Assign`, `Seq`, `SimultAssign`, `GuardedIf`, …); **`verificar_ciclo`**, **`verificar_inicializacion_y_bucle`**; **`ProgramaConBucle`**, **`plantillas_bucle`** (`plantilla_bucle_contador`, `guarda_i_menor_que_n`, `cota_contador_hasta_n`); **`smt_export`**, **`z3_runner`** (Z3 opcional).
+- **`equational_calc/`**: cálculo proposicional ecuacional (Gries); demos aparte; flujo distinto de wp — no mezclar APIs en el mismo prompt salvo que el usuario lo pida.
+- **CLI** (pipx / editable): `weak-precondition swap|fibonacci|caballeros|verify SPEC.py|SPEC.json` (`wp_verify` v1 en JSON), `wp-demo-swap`, `wp-demo-fibonacci`, `eq-demo-caballeros`.
+
+## Comandos que la IA no debe “inventar”
+
+```bash
+pip install -e ".[dev]"
+pip install -e ".[smt]"   # opcional: Z3 en Python
+pytest tests/ -v
+```
+
+## Convenciones al implementar algoritmos
+
+1. Especificación preferible como **predicados SymPy** + **AST `Stmt`** cuando el usuario lo pida explícitamente. **No** proponer bloques Python genéricos de verificación hasta haber enlazado con `Stmt`/`wp` o una demo existente (`demos/`, `weak-precondition verify`).
+2. Bucles: `ProgramaConBucle` / `plantilla_bucle_contador` **o** `verificar_inicializacion_y_bucle(inicial, P, B, S, Q, t)`.
+3. Obligación no probada por SymPy: `volcar_fallas_smtlib_en=Path("…")` → `.smt2` (Z3/cvc5); opcional `intentar_z3_tras_volcar=True`; `smt_export`, `z3_runner`.
+4. No reescribir desde cero la teoría de Dijkstra/GCL en cada respuesta; **remitir al código existente** (`stmt.py`, `verificar_ciclo.py`).
+
+## Ahorro de tokens con el usuario
+
+- Si el usuario pega **solo** firma + test + postcondición, **asumir** que el contexto del repo ya está cubierto por esta regla.
+- **Evitar** tutoriales largos; priorizar parches mínimos y tests.
+- Si falta contexto técnico, leer archivos del repo en lugar de pedir al usuario que lo resuma otra vez.
+
+## Referencia rápida de API pública
+
+`wp`, `verificar_ciclo`, `verificar_inicializacion_y_bucle`, `ProgramaConBucle`, `plantilla_bucle_contador`, `plantilla_acumulador_i_n`, `programa_desde_verify_json`, `cargar_programa_desde_json`, `guarda_i_menor_que_n`, `cota_contador_hasta_n`, `implicacion_a_smtlib_qf_lia`, `volcar_implicacion_smtlib`, `ejecutar_z3_sobre_smt2`, `z3_disponible` — exportados desde `weak_precondition` (`__init__.py`). **No** prometer síntesis de invariante/cuerpo solo desde `Q` sin plantilla o especificación explícita.

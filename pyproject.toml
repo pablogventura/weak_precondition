@@ -16,10 +16,14 @@ dependencies = [
 dev = [
     "pytest>=7.0",
 ]
+smt = [
+    "z3-solver>=4.12",
+]
 
 [project.scripts]
 weak-precondition = "weak_precondition.cli:main"
 wp-demo-swap = "weak_precondition.demos.swap:main"
+wp-demo-fibonacci = "weak_precondition.demos.fibonacci:main"
 eq-demo-caballeros = "equational_calc.demos.caballeros:main"
 
 [tool.setuptools.packages.find]
